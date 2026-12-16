@@ -23,7 +23,7 @@ img{display:block;max-width:100%}a{color:inherit}
 .lbl{font:400 14px 'Bowlby One',sans-serif;letter-spacing:1px;text-transform:uppercase}
 .torn{display:block;width:100%;height:46px;position:relative;z-index:3;margin:-1px 0}
 .px{will-change:translate}
-.hasbg{position:relative;isolation:isolate;overflow:clip}.bgs{position:absolute;inset:0;z-index:-1;pointer-events:none}.bgsh{position:absolute}.bgsh svg{display:block;width:100%;height:auto;overflow:visible}
+.hasbg{position:relative;isolation:isolate;overflow:clip}.bgs{position:absolute;inset:-25% 0;z-index:-1;pointer-events:none}.bgsh{position:absolute}.bgsh svg{display:block;width:100%;height:auto;overflow:visible}
 @media(max-width:760px){.bgsh{width:45vw!important}}
 .rv{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
 .in .rv,.rv.in{opacity:1;transform:none}
@@ -456,8 +456,11 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--pink)}
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* torn edges */
-function torn(col,bg){let d='M0 46 L0 22';let x=0,s=7;while(x<1440){x+=24+((s=(s*9301+49297)%233280)/233280)*40;const y=8+((s=(s*9301+49297)%233280)/233280)*30;d+=` L${Math.min(x,1440).toFixed(0)} ${y.toFixed(0)}`}d+=' L1440 46Z';return (bg?`<rect width="1440" height="46" fill="${bg}"/>`:'')+`<path d="${d}" fill="${col}"/>`}
-document.querySelectorAll('[data-torn]').forEach((s,i)=>{s.innerHTML=torn(s.dataset.torn,s.dataset.bg||'#FBF7EE')});
+function torn(col,bg,seed){let s=seed,pts=[[0,22]],x=0;while(x<1380){x+=24+((s=(s*9301+49297)%233280)/233280)*40;if(x>1380)break;pts.push([x,8+((s=(s*9301+49297)%233280)/233280)*30])}
+const seg=o=>pts.map(([px,py])=>` L${(px+o).toFixed(0)} ${py.toFixed(0)}`).join('');
+const d='M0 46'+seg(0)+seg(1440)+' L2880 22 L2880 46Z';
+return (bg?`<rect width="1440" height="46" fill="${bg}"/>`:'')+`<g class="tg"><path d="${d}" fill="${col}"/></g>`}
+const TORN=[...document.querySelectorAll('[data-torn]')];TORN.forEach((s,i)=>{s.innerHTML=torn(s.dataset.torn,s.dataset.bg||'#FBF7EE',7+i*13)});
 /* hero parallax */
 const els=[...document.querySelectorAll('.el')];let mx=0,my=0,tx=0,ty=0;
 document.getElementById('stage').addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
@@ -491,11 +494,13 @@ cook:[['dot','pink','80%','10%',300,.3],['star','yel','5%','15%',160,.5],['ring'
 Object.entries(BG).forEach(([cls,list])=>{const sec=document.querySelector('section.'+cls);if(!sec)return;sec.classList.add('hasbg');
 const w=document.createElement('div');w.className='bgs';w.setAttribute('aria-hidden','true');
 list.forEach(([t,c,l,tp,sz,op],i)=>{const d=document.createElement('div');d.className='bgsh';d.style.cssText=`left:${l};top:${tp};width:${sz}px;color:${C[c]};opacity:${op}`;d.innerHTML=`<svg viewBox="0 0 100 100">${SH[t]}</svg>`;w.appendChild(d);
-if(!reduce){d.classList.add('px');P.push({el:d,sp:[.45,-.3,.6,.35][i%4],rot:i%2?.06:-.05})}});sec.prepend(w)});
+});sec.prepend(w);if(!reduce){w.classList.add('px');P.push({el:w,sp:.3})}});
 let base=[];const m=()=>innerWidth<760?.5:1;
 function measure(){P.forEach(p=>p.el.style.translate='');base=P.map(p=>{const r=p.el.getBoundingClientRect();return r.top+scrollY+r.height/2})}
 let tick=false;function run(){tick=false;const c=scrollY+innerHeight/2,f=m();P.forEach((p,i)=>{const o=(base[i]-c)*p.sp*f;if(Math.abs(base[i]-c)<innerHeight*1.5){p.el.style.translate=`0 ${o.toFixed(1)}px`;if(p.rot)p.el.style.rotate=`${(o*p.rot).toFixed(1)}deg`}})}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
+const TG=TORN.map(t=>t.querySelector('.tg'));function slide(){TG.forEach((g,i)=>{const r=TORN[i].getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;const x=((scrollY*(i%2?.5:-.5))%1440+1440)%1440;g.setAttribute('transform',`translate(${-x} 0)`)})}
+addEventListener('scroll',()=>requestAnimationFrame(slide),{passive:true});slide();
 addEventListener('resize',()=>{measure();run()});addEventListener('load',()=>{measure();run()});measure();run();
 }
 /* countdown */
