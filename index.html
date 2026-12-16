@@ -22,6 +22,7 @@ img{display:block;max-width:100%}a{color:inherit}
 .tape{display:inline-block;font:400 clamp(15px,1.6vw,20px)/1.2 'Bowlby One',sans-serif;padding:6px 18px;transform:rotate(-2deg);background:var(--yellow);color:var(--black)}
 .lbl{font:400 14px 'Bowlby One',sans-serif;letter-spacing:1px;text-transform:uppercase}
 .torn{display:block;width:100%;height:46px;position:relative;z-index:3;margin:-1px 0}
+.px{will-change:translate}
 .rv{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
 .in .rv,.rv.in{opacity:1;transform:none}
 .paper{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:80;background:url(img/paper.jpg) 0 0/1100px auto;mix-blend-mode:multiply;opacity:.35}
@@ -458,7 +459,23 @@ document.querySelectorAll('[data-torn]').forEach((s,i)=>{s.innerHTML=torn(s.data
 /* hero parallax */
 const els=[...document.querySelectorAll('.el')];let mx=0,my=0,tx=0,ty=0;
 document.getElementById('stage').addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-(function loop(){tx+=(mx-tx)*.07;ty+=(my-ty)*.07;if(!reduce)els.forEach(el=>{const d=+el.dataset.d;el.style.transform=`translate3d(${-tx*d*80}px,${-ty*d*60}px,0)`});requestAnimationFrame(loop)})();
+const flogo=document.querySelector('.flogo'),hband=document.querySelector('.hband');
+(function loop(){tx+=(mx-tx)*.07;ty+=(my-ty)*.07;if(!reduce){const sy=Math.min(scrollY,innerHeight*1.2),k=sy/innerHeight;els.forEach(el=>{const d=+el.dataset.d;el.style.transform=`translate3d(${-tx*d*80}px,${-ty*d*60-sy*d*.45}px,0)`});flogo.style.scale=1-k*.12;hband.style.translate=`0 ${sy*.3}px`;hband.style.opacity=1-k*1.1}requestAnimationFrame(loop)})();
+/* scroll parallax across sections */
+if(!reduce){
+const P=[],add=(el,sp)=>{el.classList.add('px');P.push({el,sp})};
+document.querySelectorAll('section:not(.hero) .ico').forEach((e,i)=>add(e,[.22,-.14,.3,.18][i%4]));
+document.querySelectorAll('section:not(.hero) .doodle').forEach((e,i)=>add(e,i%2?.25:-.18));
+document.querySelectorAll('.coll>*').forEach((e,i)=>add(e,[-.1,.14,.24,.3][i]||.1));
+document.querySelectorAll('.stages .sc').forEach((e,i)=>add(e,[.02,.09,.16][i%3]));
+document.querySelectorAll('.prem .pp').forEach(e=>add(e,-.08));
+document.querySelectorAll('.nums .tk,.nums .t').forEach((e,i)=>add(e,i%2?.1:.04));
+let base=[];const m=()=>innerWidth<760?.5:1;
+function measure(){P.forEach(p=>p.el.style.translate='');base=P.map(p=>{const r=p.el.getBoundingClientRect();return r.top+scrollY+r.height/2})}
+let tick=false;function run(){tick=false;const c=scrollY+innerHeight/2,f=m();P.forEach((p,i)=>{const o=(base[i]-c)*p.sp*f;if(Math.abs(base[i]-c)<innerHeight*1.5)p.el.style.translate=`0 ${o.toFixed(1)}px`})}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
+addEventListener('resize',()=>{measure();run()});addEventListener('load',()=>{measure();run()});measure();run();
+}
 /* countdown */
 const T=new Date('2027-01-09T09:30:00+05:30').getTime(),pad=n=>String(n).padStart(2,'0');
 const cd={D:document.getElementById('cdD'),H:document.getElementById('cdH'),M:document.getElementById('cdM'),S:document.getElementById('cdS')};
