@@ -178,7 +178,8 @@ body{position:relative}
 .about p{margin:18px 0 0;max-width:600px}
 .about .big{font:400 clamp(22px,2.2vw,28px)/1.15 'Bowlby One',sans-serif;color:var(--yellow);text-transform:uppercase;margin-top:26px}
 .coll{position:relative;height:clamp(360px,36vw,480px)}
-.coll .stampc{position:absolute}
+.coll .stampc{position:absolute;transition:scale .45s cubic-bezier(.34,1.56,.64,1),rotate .45s cubic-bezier(.34,1.56,.64,1),z-index 0s}
+.coll>*:hover{scale:1.06;rotate:3deg;z-index:5}.coll>img:hover{rotate:-4deg}.coll>img{transition:scale .45s cubic-bezier(.34,1.56,.64,1),rotate .45s cubic-bezier(.34,1.56,.64,1)}
 .coll{filter:drop-shadow(0 14px 18px rgba(20,10,40,.4))}
 @media(max-width:860px){.about .g{grid-template-columns:1fr}}
 </style>
@@ -471,10 +472,14 @@ if(!reduce){
 const P=[],add=(el,sp)=>{el.classList.add('px');P.push({el,sp})};
 document.querySelectorAll('section:not(.hero) .ico').forEach((e,i)=>add(e,[.22,-.14,.3,.18][i%4]));
 document.querySelectorAll('section:not(.hero) .doodle').forEach((e,i)=>add(e,i%2?.25:-.18));
-document.querySelectorAll('.coll>*').forEach((e,i)=>add(e,[-.1,.14,.24,.3][i]||.1));
 document.querySelectorAll('.stages .sc').forEach((e,i)=>add(e,[.02,.09,.16][i%3]));
 document.querySelectorAll('.prem .pp').forEach(e=>add(e,-.08));
 document.querySelectorAll('.nums .tk,.nums .t').forEach((e,i)=>add(e,i%2?.1:.04));
+/* about collage: follows the cursor on hover */
+document.querySelectorAll('.coll').forEach(c=>{const it=[...c.children].filter(e=>!e.matches('svg'));const dep=[26,-34,44];let tx=0,ty=0,cx=0,cy=0,on=false;
+c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;if(!on){on=true;step()}});
+c.addEventListener('mouseleave',()=>{tx=0;ty=0});
+function step(){cx+=(tx-cx)*.1;cy+=(ty-cy)*.1;it.forEach((el,i)=>{const d=dep[i%3];el.style.translate=`${(cx*d).toFixed(1)}px ${(cy*d).toFixed(1)}px`});if(Math.abs(tx-cx)+Math.abs(ty-cy)>.001)requestAnimationFrame(step);else on=false}});
 /* background shapes */
 const SH={dot:'<circle cx="50" cy="50" r="50" fill="currentColor"/>',ring:'<circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="14"/>',
 blob:'<path fill="currentColor" d="M71 8c14 7 27 22 27 40s-9 37-27 45-41 6-56-6S-2 53 4 35 25 6 41 3s16-2 30 5z"/>',
