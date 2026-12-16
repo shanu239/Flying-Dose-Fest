@@ -269,11 +269,18 @@ body{position:relative}
 .prem h2{font-size:clamp(34px,4.4vw,62px)}
 .prem h2 em{font-style:normal;color:var(--pink)}
 .prem ul{margin:18px 0;padding-left:20px}
-.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid #fff;border-radius:8px;overflow:hidden;margin:22px 0}
-.slots div{padding:12px;text-align:center;border-right:2px solid #fff}.slots div:last-child{border:0}
-.slots b{display:block;font:400 15px 'Bowlby One',sans-serif;text-transform:uppercase;color:var(--yellow);letter-spacing:1px}
-.slots span{font-size:14px}
-@media(max-width:860px){.prem .g{grid-template-columns:1fr}.slots{grid-template-columns:1fr 1fr}.slots div:nth-child(2){border-right:0}.slots div:nth-child(-n+2){border-bottom:2px solid #fff}}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.pass{display:grid;grid-template-columns:58px 1fr;background:var(--paper);color:var(--black);border-radius:10px;min-height:118px;rotate:var(--rt,0deg);transition:rotate .4s cubic-bezier(.34,1.56,.64,1),transform .4s cubic-bezier(.34,1.56,.64,1);-webkit-mask:radial-gradient(circle 10px at 58px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at 58px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 10px at 58px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at 58px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.pass:hover{rotate:0deg;transform:translateY(-5px) scale(1.02)}
+.pass .stub{background:var(--c);display:grid;place-items:center;border-right:2px dashed rgba(43,43,43,.55)}
+.pass .stub span{writing-mode:vertical-rl;rotate:180deg;font:400 12px 'Bowlby One',sans-serif;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
+.pass .main{padding:12px 54px 12px 18px;display:flex;flex-direction:column;justify-content:center;gap:2px;position:relative}
+.pass small{font:400 10px 'Bowlby One',sans-serif;letter-spacing:.8px;text-transform:uppercase;opacity:.75}
+.pass b{font:400 30px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.pass .t{font-weight:600;font-size:15px}
+.pass .bc{position:absolute;right:14px;top:12px;bottom:12px;width:26px;background:repeating-linear-gradient(90deg,var(--black) 0 2px,transparent 2px 4px,var(--black) 4px 5px,transparent 5px 8px);opacity:.8}
+.pass .no{position:absolute;right:14px;bottom:-1px;font:400 10px 'Bowlby One',sans-serif;opacity:.6}
+@media(max-width:860px){.prem .g{grid-template-columns:1fr}.slots{grid-template-columns:1fr}}
 .modal{position:fixed;inset:0;z-index:95;background:rgba(10,8,16,.92);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .35s}
 .modal.open{opacity:1;pointer-events:auto}
 .modal .box{width:min(92vw,46vh,520px);transform:scale(.92);transition:transform .5s var(--ease)}
@@ -296,7 +303,7 @@ body{position:relative}
 <h2 class="rv" style="--d:1">It's Not Working Out <em>Season 2</em></h2>
 <p class="rv" style="--d:2;margin-top:18px">An exclusive premiere of Flying Dosé's much-awaited It's Not Working Out Season 2, bringing our digital audience together for a collective cinematic experience before its online release.</p>
 <ul class="rv" style="--d:3"><li>Four exclusive screening slots throughout the day</li><li>Featuring the cast and creators of the series</li><li>Seating is subject to availability</li></ul>
-<div class="slots rv" style="--d:4"><div><b>Show 01</b><span>10 AM – 12 PM</span></div><div><b>Show 02</b><span>12 – 2 PM</span></div><div><b>Show 03</b><span>2 – 4 PM</span></div><div><b>Show 04</b><span>4 – 6 PM</span></div></div>
+<div class="slots rv" style="--d:4"><div class="pass" style="--c:var(--yellow);--rt:-1.5deg"><div class="stub"><span>Admit one</span></div><div class="main"><small>Cinema-Ginema · Premiere</small><b>Show 01</b><span class="t">10 AM – 12 PM</span><small>Sat 9 Jan · Suchitra</small><span class="bc" aria-hidden="true"></span><span class="no">Nº 001</span></div></div><div class="pass" style="--c:var(--pink);--rt:1deg"><div class="stub"><span>Admit one</span></div><div class="main"><small>Cinema-Ginema · Premiere</small><b>Show 02</b><span class="t">12 – 2 PM</span><small>Sat 9 Jan · Suchitra</small><span class="bc" aria-hidden="true"></span><span class="no">Nº 002</span></div></div><div class="pass" style="--c:var(--blue);--rt:1.2deg"><div class="stub"><span>Admit one</span></div><div class="main"><small>Cinema-Ginema · Premiere</small><b>Show 03</b><span class="t">2 – 4 PM</span><small>Sat 9 Jan · Suchitra</small><span class="bc" aria-hidden="true"></span><span class="no">Nº 003</span></div></div><div class="pass" style="--c:var(--red);--rt:-1deg"><div class="stub"><span>Admit one</span></div><div class="main"><small>Cinema-Ginema · Premiere</small><b>Show 04</b><span class="t">4 – 6 PM</span><small>Sat 9 Jan · Suchitra</small><span class="bc" aria-hidden="true"></span><span class="no">Nº 004</span></div></div></div>
 <div class="rv" style="--d:5;display:flex;flex-wrap:wrap;gap:12px"><button class="btn" type="button" id="openTr2">Watch the trailer</button><a class="btn y" href="https://in.bookmyshow.com/activities/flying-dose-fest/etf21l39w1">Book your pass</a></div>
 </div>
 </div>
