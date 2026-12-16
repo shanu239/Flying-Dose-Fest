@@ -23,8 +23,6 @@ img{display:block;max-width:100%}a{color:inherit}
 .lbl{font:400 14px 'Bowlby One',sans-serif;letter-spacing:1px;text-transform:uppercase}
 .torn{display:block;width:100%;height:46px;position:relative;z-index:3;margin:-1px 0}
 .px{will-change:translate}
-.hasbg{position:relative;isolation:isolate;overflow:clip}.bgs{position:absolute;inset:0;z-index:-1;pointer-events:none}.bgsh{position:absolute}.bgsh svg{display:block;width:100%;height:auto;overflow:visible}
-@media(max-width:760px){.bgsh{width:45vw!important}}
 .rv{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
 .in .rv,.rv.in{opacity:1;transform:none}
 .paper{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:80;background:url(img/paper.jpg) 0 0/1100px auto;mix-blend-mode:multiply;opacity:.35}
@@ -480,26 +478,6 @@ document.querySelectorAll('.coll').forEach(c=>{const it=[...c.children].filter(e
 c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;if(!on){on=true;step()}});
 c.addEventListener('mouseleave',()=>{tx=0;ty=0});
 function step(){cx+=(tx-cx)*.1;cy+=(ty-cy)*.1;it.forEach((el,i)=>{const d=dep[i%3];el.style.translate=`${(cx*d).toFixed(1)}px ${(cy*d).toFixed(1)}px`});if(Math.abs(tx-cx)+Math.abs(ty-cy)>.001)requestAnimationFrame(step);else on=false}});
-/* background shapes */
-const SH={dot:'<circle cx="50" cy="50" r="50" fill="currentColor"/>',ring:'<circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="14"/>',
-blob:'<path fill="currentColor" d="M71 8c14 7 27 22 27 40s-9 37-27 45-41 6-56-6S-2 53 4 35 25 6 41 3s16-2 30 5z"/>',
-star:'<path fill="currentColor" d="M50 0l10 36 36-10-26 26 26 26-36-10-10 36-10-36-36 10 26-26L4 26l36 10z"/>',
-half:'<path fill="currentColor" d="M0 50a50 50 0 0 1 100 0z"/>',
-squig:'<path fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" d="M5 50q11-30 22 0t22 0 22 0 22 0"/>',
-plus:'<path fill="currentColor" d="M38 0h24v38h38v24H62v38H38V62H0V38h38z"/>'};
-const C={yel:'var(--yellow)',pink:'var(--pink)',blue:'var(--blue)',teal:'var(--teal)',red:'var(--red)',lil:'var(--lilac)',grape:'var(--grape)',w:'#fff'};
-const BG={cd:[['ring','pink','-3%','8%',220,.35],['star','blue','88%','-10%',160,.45],['half','teal','70%','60%',260,.25]],
-about:[['blob','pink','-6%','5%',360,.22],['ring','yel','80%','60%',260,.25],['plus','blue','45%','70%',110,.35],['squig','teal','60%','2%',200,.5]],
-nums:[['dot','yel','-4%','10%',240,.3],['star','pink','85%','20%',180,.35],['ring','blue','40%','55%',200,.25]],
-stages:[['blob','yel','78%','-4%',380,.35],['ring','pink','-5%','55%',280,.25],['plus','teal','50%','85%',120,.3],['star','blue','30%','5%',120,.35]],
-prem:[['ring','yel','-6%','10%',300,.18],['blob','grape','75%','50%',420,.6],['star','pink','60%','2%',130,.35],['squig','blue','5%','80%',220,.4]],
-ppl:[['blob','w','-5%','20%',380,.45],['star','yel','82%','58%',190,.55],['dot','pink','62%','-6%',160,.35]],
-meet:[['ring','pink','85%','5%',260,.3],['half','yel','-4%','62%',300,.35],['plus','blue','40%','10%',110,.3]],
-cook:[['dot','pink','80%','10%',300,.3],['star','yel','5%','15%',160,.5],['ring','teal','55%','60%',240,.3]]};
-Object.entries(BG).forEach(([cls,list])=>{const sec=document.querySelector('section.'+cls);if(!sec)return;sec.classList.add('hasbg');
-const w=document.createElement('div');w.className='bgs';w.setAttribute('aria-hidden','true');
-list.forEach(([t,c,l,tp,sz,op],i)=>{const d=document.createElement('div');d.className='bgsh';d.style.cssText=`left:${l};top:${tp};width:${sz}px;color:${C[c]};opacity:${op}`;d.innerHTML=`<svg viewBox="0 0 100 100">${SH[t]}</svg>`;w.appendChild(d);
-});sec.prepend(w)});
 let base=[];const m=()=>innerWidth<760?.5:1;
 function measure(){P.forEach(p=>p.el.style.translate='');base=P.map(p=>{const r=p.el.getBoundingClientRect();return r.top+scrollY+r.height/2})}
 let tick=false;function run(){tick=false;const c=scrollY+innerHeight/2,f=m();P.forEach((p,i)=>{const o=(base[i]-c)*p.sp*f;if(Math.abs(base[i]-c)<innerHeight*1.5){p.el.style.translate=`0 ${o.toFixed(1)}px`;if(p.rot)p.el.style.rotate=`${(o*p.rot).toFixed(1)}deg`}})}
