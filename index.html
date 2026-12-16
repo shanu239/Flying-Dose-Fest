@@ -477,7 +477,7 @@ const S=[['Vintage telephones, gramophones & film reels','Nostalgic installation
 const story=document.getElementById('beyond'),phs=[...story.querySelectorAll('.ph')],lab=document.getElementById('lab'),barI=document.getElementById('barI');let step=0;
 function setStep(i){if(i===step)return;step=i;phs.forEach((p,k)=>p.classList.toggle('on',k===i));lab.classList.add('sw');setTimeout(()=>{document.getElementById('labH').textContent=S[i][0];document.getElementById('labP').textContent=S[i][1];lab.style.setProperty('--green',S[i][2]);lab.classList.remove('sw')},280)}
 /* strip */
-const V=['v1','v2','v3','v4','v5','v6'];
+const V=['r/r1','r/r4','r/r3','r/r7','r/r11','r/r10'];
 document.getElementById('track').innerHTML=[...V,...V].map((v,i)=>`<figure class="stampc"${i>5?' aria-hidden="true"':''}><img src="img/${v}.jpg" alt="${i>5?'':'Flying Dosé Fest venue'}" loading="lazy"></figure>`).join('');
 /* nav + story on scroll */
 const nav=document.getElementById('nav');let ly=scrollY;
