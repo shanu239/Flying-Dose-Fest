@@ -184,7 +184,7 @@ body{position:relative}
 <svg class="torn" viewBox="0 0 1440 46" preserveAspectRatio="none" data-torn="#4B2A8C" data-bg="#FBF7EE" aria-hidden="true"></svg>
 <section class="about" id="about">
 <img class="ico bob" src="img/ic/note-yellow.webp" alt="" style="left:2%;bottom:60px;width:90px">
-<img class="ico bob" src="img/ic/bolt-yellow.webp" alt="" style="right:45%;top:50px;width:60px">
+<img class="ico bob mi-bolt" src="img/ic/bolt-yellow.webp" alt="" style="right:45%;top:50px;width:60px">
 <div class="wrap g">
 <div>
 <p class="lbl rv" style="color:var(--yellow);margin:0">Introducing</p>
@@ -415,7 +415,7 @@ body{position:relative}
 @media(max-width:860px){.cook .g{grid-template-columns:1fr}}
 </style>
 <section class="cook" id="cook">
-<img class="ico bob" src="img/ic/speaker-pink.webp" alt="" style="left:44%;top:40px;width:110px">
+<img class="ico bob mi-spk" src="img/ic/speaker-pink.webp" alt="" style="left:44%;top:40px;width:110px">
 <img class="ico bob" src="img/ic/drum-teal.webp" alt="" style="left:3%;bottom:30px;width:120px">
 <div class="wrap g">
 <div><h2 class="rv">Let's <em>cook</em> together</h2><p class="rv" style="--d:1">Together, let's build experiences that go beyond advertising and become a part of culture. Join us in celebrating Bangalore's next generation of talent, stories and creative voices.</p></div>
@@ -433,6 +433,14 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 footer ul a{text-decoration:none}footer ul a:hover{color:var(--pink)}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #444;margin-top:36px;padding-top:16px;font-size:13px;color:#bbb}
 @media(max-width:860px){footer .g{grid-template-columns:1fr 1fr}footer .g>div:first-child{grid-column:1/-1}}
+@media(max-width:760px){
+.buyc{align-items:center;text-align:center}
+.ico.mi-bolt{right:5%!important;left:auto!important;top:12px!important;width:42px!important}
+.ico.mi-spk{left:auto!important;right:5%!important;top:12px!important;width:56px!important}
+.prem .g>div:last-child{text-align:center}.prem ul{list-style-position:inside;padding-left:0}.prem .g>div:last-child>div.rv:last-child{justify-content:center}
+.ppl .g>div:first-child{text-align:center}.ppl .age{justify-content:center}.chips{flex-direction:column;align-items:center}.chip{text-align:center}
+footer .g>div:first-child{text-align:center}footer .g>div:first-child img{display:block;margin:0 auto}
+}
 </style>
 <svg class="mtn" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
 <defs><pattern id="zb" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="26" height="26" fill="#F5CF3C"/><rect width="11" height="26" fill="#EE5A45"/></pattern><pattern id="sq" width="40" height="22" patternUnits="userSpaceOnUse"><rect width="40" height="22" fill="#E16ABF"/><path d="M0 11 Q10 0 20 11 T40 11" fill="none" stroke="#6E8EFF" stroke-width="4"/></pattern></defs>
@@ -470,7 +478,7 @@ const flogo=document.querySelector('.flogo'),hband=document.querySelector('.hban
 /* scroll parallax across sections */
 if(!reduce){
 const P=[],add=(el,sp)=>{el.classList.add('px');P.push({el,sp})};
-document.querySelectorAll('section:not(.hero) .ico').forEach((e,i)=>add(e,[.22,-.14,.3,.18][i%4]));
+document.querySelectorAll(innerWidth<760?'section:not(.hero) .ico:not(.mi-bolt):not(.mi-spk)':'section:not(.hero) .ico').forEach((e,i)=>add(e,[.22,-.14,.3,.18][i%4]));
 document.querySelectorAll('section:not(.hero) .doodle').forEach((e,i)=>add(e,i%2?.25:-.18));
 document.querySelectorAll('.stages .sc').forEach((e,i)=>add(e,[.02,.09,.16][i%3]));
 document.querySelectorAll('.prem .pp').forEach(e=>add(e,-.08));
