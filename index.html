@@ -235,7 +235,7 @@ body{position:relative}
 .sc .lg img{max-height:150px;width:auto;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
 .sc:hover .lg img{transform:rotate(-6deg) scale(1.1)}
 .sc h3{font-size:30px}
-.sc .pr{font:400 14px 'Bowlby One',sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.sc .pr{font:400 clamp(22px,2vw,28px)/1.15 'Bowlby One',sans-serif;letter-spacing:.5px;text-transform:uppercase;margin:4px 0 2px}
 .sc p{margin:0}
 .sc{text-align:center;align-items:center}.sc .lu{justify-content:center}
 .lu{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -249,9 +249,9 @@ body{position:relative}
 <div class="wrap">
 <div class="top"><h2 class="rv">Pick your Vatavaran</h2><p class="rv" style="--d:1">Three parallel experiences celebrating different forms of creative expression. Move between stages and curate your own day.</p></div>
 <div class="sg">
-<article class="sc rv" style="--d:1;background:var(--red);color:#fff"><img class="ico bob" src="img/ic/play.webp" alt="" style="right:-18px;top:-26px;width:80px"><div class="lg"><img src="img/s-sinima.png" alt="Cinema-Ginema logo"></div><span class="pr">For the love of stories</span><h3>Cinema-Ginema</h3><p>The exclusive premiere of It's Not Working Out Season 2, plus web series and independent cinema.</p><div class="lu"><span>Nidhi Hegde</span><span>Mandara Battalahalli Kavital</span><span>Arun Bharamannavar</span></div></article>
-<article class="sc rv" style="--d:2;background:var(--teal);color:#fff"><img class="ico bob" src="img/ic/mic-yellow.webp" alt="" style="right:-18px;top:-26px;width:80px"><div class="lg"><img src="img/s-vata.png" alt="Wata-Wata logo"></div><span class="pr">Conversations that matter</span><h3>Wata-Wata</h3><p>Stand-up comedy and candid conversations with filmmakers and internet creators. Swalpa harate. Swalpa humour.</p><div class="lu"><span>Nithin M Kamath</span><span>Ganesh Kashyap</span><span>Harman Preet Singh</span><span>Hitha Chandrashekar</span><span>Balaji Manohar</span><span>Teju Belawadi</span></div></article>
-<article class="sc rv" style="--d:3;background:var(--pink)"><img class="ico bob" src="img/ic/guitar.webp" alt="" style="right:-18px;top:-26px;width:80px"><div class="lg"><img src="img/s-haadu.png" alt="Haadu-Geedu logo"></div><span class="pr">Sounds of the city</span><h3>Haadu-Geedu</h3><p>Live music by independent artists and Kannada jamming sessions. The sound of namma ooru.</p><div class="lu"><span>Anami</span><span>Joel Sakkari</span><span class="soon">+ Kannada jam</span></div></article>
+<article class="sc rv" style="--d:1;background:var(--red);color:#fff"><img class="ico bob" src="img/ic/play.webp" alt="" style="right:-18px;top:-26px;width:80px"><div class="lg"><img src="img/s-sinima.png" alt="Cinema-Ginema logo"></div><h3 class="pr" aria-label="Cinema-Ginema: for the love of stories">For the love<br>of stories</h3><p>The exclusive premiere of It's Not Working Out Season 2, plus web series and independent cinema.</p><div class="lu"><span>Nidhi Hegde</span><span>Mandara Battalahalli Kavital</span><span>Arun Bharamannavar</span></div></article>
+<article class="sc rv" style="--d:2;background:var(--teal);color:#fff"><img class="ico bob" src="img/ic/mic-yellow.webp" alt="" style="right:-18px;top:-26px;width:80px"><div class="lg"><img src="img/s-vata.png" alt="Wata-Wata logo"></div><h3 class="pr" aria-label="Wata-Wata: conversations that matter">Conversations<br>that matter</h3><p>Stand-up comedy and candid conversations with filmmakers and internet creators. Swalpa harate. Swalpa humour.</p><div class="lu"><span>Nithin M Kamath</span><span>Ganesh Kashyap</span><span>Harman Preet Singh</span><span>Hitha Chandrashekar</span><span>Balaji Manohar</span><span>Teju Belawadi</span></div></article>
+<article class="sc rv" style="--d:3;background:var(--pink)"><img class="ico bob" src="img/ic/guitar.webp" alt="" style="right:-18px;top:-26px;width:80px"><div class="lg"><img src="img/s-haadu.png" alt="Haadu-Geedu logo"></div><h3 class="pr" aria-label="Haadu-Geedu: sounds of the city">Sounds<br>of the city</h3><p>Live music by independent artists and Kannada jamming sessions. The sound of namma ooru.</p><div class="lu"><span>Anami</span><span>Joel Sakkari</span><span class="soon">+ Kannada jam</span></div></article>
 </div>
 </div>
 </section>
